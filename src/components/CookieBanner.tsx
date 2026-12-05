@@ -24,7 +24,7 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border-2 border-[#1f1a5c] bg-[#fcf7ea] p-4 shadow-[4px_4px_0_#1f1a5c] sm:p-5"
+      className="fixed bottom-3 left-3 z-50 w-[calc(100%-1.5rem)] max-w-md rounded-2xl border-2 border-[#1f1a5c] bg-[#fcf7ea] p-4 shadow-[4px_4px_0_#1f1a5c] sm:p-5"
     >
       <p className="text-sm leading-relaxed text-[#1f1a5c]">
         We use cookies to see which pages people visit and how long they stay, so we can make SmartArt254 better.
