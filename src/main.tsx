@@ -2,7 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { getToken, isNative, setToken } from "./native";
+import { initAnalytics } from "./analytics";
 import AppShell, { tabPaths } from "./components/AppShell";
+import CookieBanner from "./components/CookieBanner";
 import Home from "./pages/Home";
 import Schools from "./pages/Schools";
 import Workshops from "./pages/Workshops";
@@ -43,6 +45,8 @@ const path = window.location.pathname.replace(/\/$/, "") || "/";
 const Page = routes[path] ?? Home;
 const needsSignIn = isNative && !openInApp.includes(path);
 
+initAnalytics();
+
 function toSignIn() {
   window.location.replace(`/signin?next=${encodeURIComponent(path)}`);
 }
@@ -64,6 +68,9 @@ if (needsSignIn && !getToken()) {
   if (needsSignIn) checkSession();
   const useShell = isNative && Boolean(getToken()) && tabPaths.includes(path);
   createRoot(document.getElementById("root") as HTMLElement).render(
-    <StrictMode>{useShell ? <AppShell initialPath={path} /> : <Page />}</StrictMode>
+    <StrictMode>
+      {useShell ? <AppShell initialPath={path} /> : <Page />}
+      <CookieBanner />
+    </StrictMode>
   );
 }
